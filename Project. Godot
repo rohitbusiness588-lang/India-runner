@@ -4,6 +4,13 @@ config_version=5
 [application]
 
 config/name="India Runner"
+run/main_scene="res://main.tscn"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
 
 [rendering]
 
