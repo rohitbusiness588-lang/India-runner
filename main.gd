@@ -1,4 +1,4 @@
-extends Node3D
+doextends Node3D
 
 var score := 0
 var coins := 0
