@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[node name="Environment" type="WorldEnvironment"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, 30, 0)
+shadow_enabled = true
