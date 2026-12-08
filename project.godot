@@ -1,0 +1,21 @@
+; India Runner - Godot 4
+config_version=5
+
+[application]
+config/name="India Runner"
+run/main_scene="res://scenes/main.tscn"
+
+[display]
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/handheld/orientation=1
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+
+[autoload]
+FirebaseClient="*res://scripts/firebase_client.gd"
+GameState="*res://scripts/game_state.gd"
+AdsManager="*res://scripts/ads_manager.gd"
