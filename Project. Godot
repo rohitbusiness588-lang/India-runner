@@ -1,0 +1,11 @@
+; India Runner Game
+config_version=5
+
+[application]
+
+config/name="India Runner"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
