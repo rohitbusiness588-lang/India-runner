@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/spawner.gd" id="3"]
+
+[sub_resource type="BoxMesh" id="RoadMesh"]
+size = Vector3(8, 0.5, 100)
+
+[sub_resource type="BoxShape3D" id="PlayerShape"]
+size = Vector3(0.8, 1.8, 0.8)
+
+[sub_resource type="CapsuleMesh" id="PlayerMesh"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(8, 0.5, 100)
+
+[sub_resource type="Environment" id="WorldEnv"]
+background_mode = 1
+background_color = Color(0.42, 0.68, 0.91, 1)
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("WorldEnv")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-50, -25, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.3, -20)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Road" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.3, -20)
+mesh = SubResource("RoadMesh")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.05, 0)
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("PlayerShape")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("PlayerMesh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 6.5, 10)
+rotation_degrees = Vector3(25, 0, 0)
+current = true
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 28
+text = "स्कोर: 0"
+
+[node name="CoinsLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 380.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 22
+text = "इस दौड़ के सिक्के: 0"
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 125.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "AGRA • INDIA RUNNER"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -110.0
+offset_top = 40.0
+offset_right = 110.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "फिर से खेलें"
+
+
+[node name="OnlineStatusLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 120.0
+offset_right = 480.0
+offset_bottom = 158.0
+text = "ऑनलाइन: Guest नहीं जुड़ा"
+
+[node name="GuestLoginButton" type="Button" parent="HUD"]
+offset_left = 24.0
+offset_top = 170.0
+offset_right = 210.0
+offset_bottom = 220.0
+text = "Guest Login"
+
+[node name="DailyRewardButton" type="Button" parent="HUD"]
+offset_left = 220.0
+offset_top = 170.0
+offset_right = 420.0
+offset_bottom = 220.0
+text = "Daily Reward"
+
+[node name="LeaderboardButton" type="Button" parent="HUD"]
+offset_left = 430.0
+offset_top = 170.0
+offset_right = 680.0
+offset_bottom = 220.0
+text = "Leaderboard"
