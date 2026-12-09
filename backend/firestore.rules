@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /players/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false; // all score/wallet writes go through trusted Functions
+    }
+    match /dailyClaims/{uid} {
+      allow read, write: if false;
+    }
+    match /adClaims/{claimId} {
+      allow read, write: if false;
+    }
+  }
+}
