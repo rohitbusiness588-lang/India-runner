@@ -1,32 +1,15 @@
-# India Runner — Godot 4 project
+# Firebase backend setup
 
-This package repairs the uploaded source and adds a playable 3D runner foundation, Firebase REST authentication/leaderboard/daily-reward client, Cloud Functions backend, and an AdMob adapter boundary.
+1. Install Node.js 22 and Firebase CLI.
+2. In Firebase Console create a project; enable Authentication providers (Anonymous, Email/Password; Google once OAuth is configured) and create Firestore in production mode.
+3. From this `backend` folder run:
+   - `firebase login`
+   - `firebase use --add` (select your project)
+   - `cd functions && npm install && cd ..`
+   - `firebase deploy --only functions,firestore:rules`
+4. Copy the deployed region URL into `FUNCTIONS_BASE_URL` in `scripts/firebase_client.gd`. Enable App Check and configure the app's provider before production; the callable functions enforce it.
+5. Enable Anonymous and Email/Password in Firebase Authentication. For Google sign-in, configure OAuth consent/client IDs, SHA-1/SHA-256 fingerprints, and install a Godot Android Google Credential Manager plugin. Pass its Google ID token to `FirebaseClient.sign_in_with_google_id_token`.
+6. Set `FIREBASE_API_KEY` and project ID in the client script. Firebase API key is a public app identifier; restrict it to the Android app in Google Cloud Console where applicable. Never ship service-account credentials.
 
-## Important status
-- The offline runner/gameplay is implemented in the Godot source.
-- Firebase client calls require your Firebase Web API key and deployed Cloud Functions URL.
-- Google Sign-In requires a native Android Credential Manager / Google Sign-In plugin and OAuth client setup. This package supports Firebase email/password and anonymous auth immediately after Firebase config; Google ID-token exchange is prepared, but the native token provider must be installed/configured.
-- Real AdMob ads require the native Godot AdMob plugin, your AdMob App ID and ad unit IDs. The script intentionally does not fake ad completion.
-- Cloud Functions must be deployed to your own Firebase project. No private keys or account credentials are included.
-- This source ZIP is not a signed APK. Godot Android export templates, Android SDK/JDK, Firebase project configuration and plugin binaries are required to build/test Android.
-
-## Quick setup
-1. Open this folder in Godot 4.2+ (recommended 4.4+).
-2. Create a Firebase project. Enable Authentication (Anonymous and Email/Password; Google after OAuth setup) and Firestore.
-3. In `scripts/firebase_client.gd`, set `FIREBASE_API_KEY` and `FUNCTIONS_BASE_URL`.
-4. Deploy `backend/functions` using Firebase CLI (`npm install`, then `firebase deploy --only functions,firestore:rules`). See `backend/README.md`.
-5. For Google login, install a compatible native Google Sign-In plugin and call `FirebaseClient.sign_in_with_google_id_token(id_token)`. The Google ID token must be obtained from Android Credential Manager; never put OAuth client secrets in the game.
-6. Install the Godot AdMob plugin compatible with your Godot version and Android export. Set your App ID and ad unit IDs in `scripts/ads_manager.gd`; wire plugin callbacks as documented by that plugin. Until then ads remain unavailable and no reward is granted.
-7. Run the project in Godot. Test ads only with Google test ad units. Do not click live ads yourself.
-
-## Game controls
-- Swipe left/right: change lane
-- Swipe up: jump
-- Swipe down: slide
-- Keyboard: arrows and Space (editor testing)
-
-## Reward/security design
-- Daily reward is awarded only by an authenticated Cloud Function transaction using server time.
-- High scores are submitted to a server function; leaderboard is read from Firestore.
-- Rewarded-ad coins are granted only by the AdMob Server-Side Verification callback after signature verification. Client-side ad close/reward signals do not credit coins.
-- Never trust a score or coin amount sent by the client for payouts. This starter still accepts submitted score values for leaderboard; production anti-cheat validation (run telemetry / plausibility checks) must be added before any real-value prizes.
+## Important SSV note
+Before production, validate AdMob's current SSV verifier key JSON schema and ECDSA signature algorithm against a real test callback. The included handler is a starting implementation and must pass a signed test callback before any reward is enabled. Set AdMob's SSV callback URL to the deployed `admobSsv` function and set the rewarded ad's custom data to the authenticated Firebase UID. Do not grant rewards from the in-app reward signal.
