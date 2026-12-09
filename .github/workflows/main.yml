@@ -73,7 +73,7 @@ jobs:
       - name: Build Android APK
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/IndiaRunner.apk
+          godot --headless --verbose --path . --export-debug "Android" build/IndiaRunner.apk
           test -f build/IndiaRunner.apk
 
       - name: Upload APK
